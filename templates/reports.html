@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block title %}Reports - Library{% endblock %}
+{% block content %}
+  <h2>Reports</h2>
+  <section class="panel">
+    <h3>Books</h3>
+    <ul>
+      {% for b in books %}
+        <li>{{ b.title }} — {{ 'Issued' if b.issued else 'Available' }}</li>
+      {% endfor %}
+    </ul>
+  </section>
+  <section class="panel">
+    <h3>Transactions</h3>
+    <ul>
+      {% for t in transactions %}
+        <li>Book ID {{ t.book_id }} — {{ t.username }} — Issued: {{ t.issued_at }}{% if t.returned_at %} — Returned: {{ t.returned_at }}{% endif %}</li>
+      {% endfor %}
+    </ul>
+  </section>
+{% endblock %}

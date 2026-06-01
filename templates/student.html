@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+{% block title %}Student Dashboard - Library{% endblock %}
+{% block content %}
+  <div class="panel">
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <h3>Available to issue</h3>
+        <p>{{ books|selectattr('issued','equalto',false)|list|length }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>My active loans</h3>
+        <p>{{ my_tx|selectattr('returned_at','equalto',None)|list|length }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Total books</h3>
+        <p>{{ all_books|length }}</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <h2>Search library</h2>
+      <form method="get" action="{{ url_for('student') }}" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input name="q" placeholder="Search books by title, author or ISBN">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="book-list">
+      {% for b in books %}
+        <div class="book-item">
+          <div>
+            <strong>{{ b.title }}</strong>
+            <div class="small">{{ b.author }} • ISBN: {{ b.isbn }}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;">
+            <span class="status-badge {{ 'status-issued' if b.issued else 'status-available' }}">
+              {{ 'Issued' if b.issued else 'Available' }}
+            </span>
+            {% if not b.issued %}
+              <form method="post" action="{{ url_for('issue', book_id=b.id) }}">
+                <button type="submit">Issue</button>
+              </form>
+            {% endif %}
+          </div>
+        </div>
+      {% else %}
+        <p>No books found.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>My Issued Books</h2>
+    <div class="book-list">
+      {% if not my_tx %}
+        <p>No issued books yet.</p>
+      {% endif %}
+      {% for t in my_tx %}
+        <div class="book-item">
+          <div>
+            {% set book = (all_books|selectattr('id','equalto',t.book_id)|list).0 if all_books else None %}
+            <strong>{{ book.title if book else '(deleted)' }}</strong>
+            <div class="small">Issued: {{ t.issued_at }}</div>
+            {% if t.returned_at %}
+              <div class="small">Returned: {{ t.returned_at }}</div>
+            {% endif %}
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;">
+            {% if not t.returned_at %}
+              <form method="post" action="{{ url_for('return_book', book_id=t.book_id) }}">
+                <button type="submit" class="secondary">Return</button>
+              </form>
+            {% else %}
+              <span class="status-badge status-available">Returned</span>
+            {% endif %}
+          </div>
+        </div>
+      {% endfor %}
+    </div>
+  </section>
+{% endblock %}

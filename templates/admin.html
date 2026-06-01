@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block title %}Admin Dashboard - Library{% endblock %}
+{% block content %}
+  <div class="panel">
+    <div class="dashboard-grid">
+      <div class="stat-card">
+        <h3>Total books</h3>
+        <p>{{ total }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Issued books</h3>
+        <p>{{ issued }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Available books</h3>
+        <p>{{ total - issued }}</p>
+      </div>
+      <div class="stat-card">
+        <h3>Active borrowers</h3>
+        <p>{{ active_users }}</p>
+      </div>
+    </div>
+  </div>
+
+  <section class="panel">
+    <h2>Quick Add Book</h2>
+    <form method="post" action="{{ url_for('add_book') }}">
+      <label>Title <input name="title" required></label>
+      <label>Author <input name="author" required></label>
+      <label>ISBN <input name="isbn" required></label>
+      <button type="submit">Add Book</button>
+    </form>
+  </section>
+
+  <section class="panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
+      <h2>Manage Books</h2>
+      <form method="get" action="{{ url_for('admin') }}" style="display:flex;gap:10px;flex-wrap:wrap;">
+        <input name="q" placeholder="Search books...">
+        <button type="submit">Search</button>
+      </form>
+    </div>
+    <div class="book-list">
+      {% for b in books %}
+        <div class="book-item">
+          <div>
+            <strong>{{ b.title }}</strong>
+            <div class="small">{{ b.author }} • ISBN: {{ b.isbn }}</div>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:10px;align-items:flex-end;">
+            <span class="status-badge {{ 'status-issued' if b.issued else 'status-available' }}">
+              {{ 'Issued' if b.issued else 'Available' }}
+            </span>
+            <form method="post" action="{{ url_for('delete_book', book_id=b.id) }}" onsubmit="return confirm('Delete this book?')">
+              <button type="submit" class="secondary">Delete</button>
+            </form>
+          </div>
+        </div>
+      {% else %}
+        <p>No books found.</p>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Reports</h2>
+    <div class="small">You can view full reports for all activity.</div>
+    <p><a href="{{ url_for('reports') }}">Go to full reports</a></p>
+  </section>
+{% endblock %}

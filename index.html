@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Library Management (Frontend)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Library Management System</h1>
+    </header>
+
+    <main>
+      <section id="login-section">
+        <h2>Login</h2>
+        <label>Role:
+          <select id="role-select">
+            <option value="student">Student</option>
+            <option value="admin">Admin</option>
+          </select>
+        </label>
+        <label>Username: <input id="username" /></label>
+        <label>Password: <input id="password" type="password" /></label>
+        <button id="login-btn">Login</button>
+        <p id="login-msg" class="muted"></p>
+      </section>
+
+      <section id="admin-section" class="hidden">
+        <h2>Admin Dashboard</h2>
+        <button id="logout-admin">Logout</button>
+        <div class="panel">
+          <h3>Add Book</h3>
+          <label>Title: <input id="book-title" /></label>
+          <label>Author: <input id="book-author" /></label>
+          <label>ISBN: <input id="book-isbn" /></label>
+          <button id="add-book-btn">Add Book</button>
+        </div>
+        <div class="panel">
+          <h3>Books</h3>
+          <input id="admin-search" placeholder="Search books..." />
+          <div id="admin-books"></div>
+        </div>
+        <div class="panel">
+          <h3>Reports</h3>
+          <div id="admin-reports"></div>
+        </div>
+      </section>
+
+      <section id="student-section" class="hidden">
+        <h2>Student Dashboard</h2>
+        <button id="logout-student">Logout</button>
+        <div class="panel">
+          <h3>Search Books</h3>
+          <input id="student-search" placeholder="Search by title, author, ISBN" />
+          <div id="student-books"></div>
+        </div>
+        <div class="panel">
+          <h3>My Issued Books</h3>
+          <div id="my-issued"></div>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <small>Simple frontend library system • Data stored in browser localStorage</small>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
